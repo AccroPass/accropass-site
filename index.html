@@ -147,6 +147,14 @@ h2{font-size:clamp(30px,3.4vw,42px);font-weight:800;color:var(--vert-fonce)}
 .pied-marque img{width:36px;height:36px;object-fit:contain}
 .pied nav{display:flex;flex-wrap:wrap;gap:8px 24px;font-size:15px}
 .pied a{color:#E9E8D8}
+.contact-fenetre{border:none;border-radius:18px;padding:28px;max-width:min(420px,calc(100% - 32px));color:var(--texte);box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.contact-fenetre::backdrop{background:rgba(30,34,5,.55)}
+.contact-fenetre h2{font-size:24px;margin-bottom:16px}
+.contact-fenetre .nom{font-weight:700;font-size:18px}
+.contact-fenetre .role{color:var(--texte-leger);font-size:15px;margin-top:2px}
+.contact-fenetre .mail{display:inline-block;margin-top:14px;font-weight:600;font-size:17px;word-break:break-all}
+.contact-fenetre form{margin-top:22px;text-align:right}
+.contact-fenetre button{font-family:inherit;font-size:15px;font-weight:700;padding:10px 20px;min-height:44px;border-radius:999px;border:2px solid var(--vert);background:#fff;color:var(--vert-fonce);cursor:pointer}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media (max-width:600px){
   .hero .wrap{padding-top:40px;padding-bottom:48px;gap:32px}
@@ -303,10 +311,18 @@ h2{font-size:clamp(30px,3.4vw,42px);font-weight:800;color:var(--vert-fonce)}
     <nav aria-label="Liens légaux">
       <a href="#haut">Mentions légales</a>
       <a href="#haut">Confidentialité</a>
-      <a href="#haut">Contact</a>
+      <a href="mailto:assia.salik@accrocamp.com" id="lien-contact">Contact</a>
     </nav>
   </div>
 </footer>
+
+<dialog class="contact-fenetre" id="fenetre-contact" aria-labelledby="contact-titre">
+  <h2 id="contact-titre">Contact</h2>
+  <p class="nom">Assia SALIK</p>
+  <p class="role">AccroPass, une marque AccroCamp</p>
+  <a class="mail" href="mailto:assia.salik@accrocamp.com">assia.salik@accrocamp.com</a>
+  <form method="dialog"><button type="submit">Fermer</button></form>
+</dialog>
 
 <script>
 (function () {
@@ -439,6 +455,14 @@ h2{font-size:clamp(30px,3.4vw,42px);font-weight:800;color:var(--vert-fonce)}
     }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 600000 });
   });
   el.geoReset.addEventListener('click', function () { state.pos = null; state.geo = 'idle'; renderList(); });
+
+  var fenetreContact = document.getElementById('fenetre-contact');
+  document.getElementById('lien-contact').addEventListener('click', function (e) {
+    if (!fenetreContact.showModal) return; // navigateur ancien : le lien mailto s’ouvre
+    e.preventDefault();
+    fenetreContact.showModal();
+  });
+  fenetreContact.addEventListener('click', function (e) { if (e.target === fenetreContact) fenetreContact.close(); });
 
   Array.prototype.forEach.call(document.querySelectorAll('[data-count]'), function (n) { n.textContent = PARKS.length; });
   render();
